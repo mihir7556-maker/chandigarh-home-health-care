@@ -100,7 +100,7 @@ header .w{padding-top:11px;padding-bottom:11px}header .btn{padding-top:12px;padd
 :root[data-theme=dark] .brand b{color:#9cc6ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:#9cc6ff}}
 header .w{flex-wrap:nowrap}.hr{display:flex;align-items:center;gap:8px;flex:none}nav a{white-space:nowrap}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--head);padding:11px;flex-direction:column;justify-content:space-between;cursor:pointer}.burger i{display:block;height:2px;background:currentColor}
-@media(max-width:1180px){.burger{display:flex}header .w{position:relative}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:4px 16px 12px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px #071f4d26;max-height:75vh;overflow:auto}nav.open{display:flex}nav a{padding:13px 0;border-top:1px solid var(--line)}}
+@media(max-width:1180px){.burger{display:flex}header .w{position:relative}#menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:4px 16px 12px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px #071f4d26;max-height:75vh;overflow:auto}#menu.open{display:flex}#menu a{padding:13px 0;border-top:1px solid var(--line)}}
 @media(max-width:420px){header .w{gap:6px}.brand{gap:5px}.brand img{width:52px}.brand b{font-size:1.05rem}.brand small{font-size:.54rem}header .btn{padding:11px 13px;font-size:.88rem;white-space:nowrap}.burger{width:40px;height:40px;padding:10px}}
 
 .menucalls{display:none}
@@ -147,8 +147,25 @@ const Q=document.querySelector('.quals');
 if(Q&&'IntersectionObserver'in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){Q.classList.add('in');o.disconnect()}},{threshold:.3}).observe(Q)}else if(Q)Q.classList.add('in');
 </script>
 <script>
-(()=>{const b=document.querySelector('.burger'),n=document.getElementById('menu'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
-b.onclick=()=>set(!n.classList.contains('open'));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+(()=>{
+  const button=document.querySelector('.burger');
+  const menu=document.getElementById('menu');
+  const setOpen=open=>{
+    menu.classList.toggle('open',open);
+    button.setAttribute('aria-expanded',String(open));
+  };
+  setOpen(false);
+  button.addEventListener('click',()=>setOpen(!menu.classList.contains('open')));
+  menu.addEventListener('click',event=>{
+    if(event.target.closest('a'))setOpen(false);
+  });
+  addEventListener('keydown',event=>{
+    if(event.key==='Escape')setOpen(false);
+  });
+  addEventListener('resize',()=>{
+    if(window.innerWidth>1180)setOpen(false);
+  },{passive:true});
+})();
 </script>
 <style>
 .reviews{padding:80px 0;background:var(--alt)!important;text-align:center}
