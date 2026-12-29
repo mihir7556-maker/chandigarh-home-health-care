@@ -11,6 +11,7 @@ const areas = [
   { name: 'Zirakpur', detail: 'VIP Road and around' },
   { name: 'Kharar', detail: 'Town and surrounds' },
   { name: 'New Chandigarh', detail: 'Mullanpur side' },
+  { name: 'Kurali', detail: 'Town and nearby villages' },
 ];
 const services = [
   { title: '24x7 Home nursing', description: 'Skilled nursing support at home, arranged around the care plan.', image: 'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&cs=tinysrgb&w=500', alt: 'Nursing professional ready to support a patient' },
@@ -31,7 +32,6 @@ const services = [
       <p>We serve Chandigarh and nearby areas, up to about 10 km beyond the city. Contact us to confirm availability for your neighborhood.</p>
     </div>
   </section>
-  <TrustSignals />
   <section class="area-section">
     <div class="area-wrap">
       <div class="section-heading">
@@ -48,11 +48,17 @@ const services = [
       </div>
     </div>
   </section>
+  <TrustSignals />
   <section class="area-services">
     <div class="area-wrap">
       <div class="section-heading">
         <p>How we can help</p>
         <h2>Support for home and family</h2>
+      </div>
+      <div class="area-contact">
+        <p>Outside these areas?</p>
+        <h2>Live somewhere else?</h2>
+        <a href={`${base}contact/`}>Contact us now <span aria-hidden="true">→</span></a>
       </div>
       <div class="area-service-grid">
         {services.map((service) => (
@@ -65,11 +71,6 @@ const services = [
           <div class="equipment-icon" aria-hidden="true">✳</div>
           <div><h3>Medical equipment</h3><p>Ask about hospital beds, wheelchairs and other equipment for home care.</p><a href={`${base}equipment/`}>See medical equipment <span aria-hidden="true">→</span></a></div>
         </article>
-      </div>
-      <div class="area-contact">
-        <p>Outside these areas?</p>
-        <h2>Live somewhere else?</h2>
-        <a href={`${base}contact/`}>Contact us now <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -97,7 +98,7 @@ const services = [
   .area-service-card a:hover,.area-contact a:hover{text-decoration:underline}
   .equipment-card{grid-template-columns:64px minmax(0,1fr)}
   .equipment-icon{display:grid;width:52px;height:52px;place-items:center;border-radius:50%;background:var(--alt);color:var(--blue);font-size:1.4rem}
-  .area-contact{margin-top:24px;padding:22px 24px;border-radius:15px;background:var(--navy);color:#fff}
+  .area-contact{margin:0 0 24px;padding:22px 24px;border-radius:15px;background:var(--navy);color:#fff}
   .area-contact p{margin:0 0 3px;color:#bcd0ef;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
   .area-contact h2{display:inline-block;margin:0 16px 0 0;color:#fff;font:400 1.35rem Newsreader,Georgia,serif}
   .area-contact a{color:#fff}
