@@ -1,52 +1,117 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+import ExpandableGroups from '../components/ExpandableGroups.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import ReviewShowcase from '../components/ReviewShowcase.astro';
 
-const base = import.meta.env.BASE_URL;
-
-const featuredServices = [
+const serviceGroups = [
   {
-    title: '24x7 Home nursing',
-    description: 'Injections, dressings and monitoring as advised by your doctor.',
-    image: 'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&cs=tinysrgb&w=500',
-    alt: 'Healthcare professional ready to provide skilled home nursing',
+    title: 'Nursing & clinical support',
+    items: [
+      {
+        title: '24x7 home nursing',
+        summary: 'Nursing support arranged for day, night or continuous care.',
+        details: 'We’ll discuss the patient’s needs, the care plan and the schedule with your family to find an appropriate home nursing arrangement.',
+      },
+      {
+        title: 'Injections & wound dressings',
+        summary: 'Support with procedures as advised by the treating doctor.',
+        details: 'Tell us what care has been prescribed and when it is needed. Our team can discuss suitable nursing support and availability.',
+      },
+      {
+        title: 'Medication routine support',
+        summary: 'Help following the routine set by your healthcare provider.',
+        details: 'We can discuss assistance that helps patients and families keep to the prescribed medication schedule. Any changes should be made by the treating clinician.',
+      },
+      {
+        title: 'Vital signs observation',
+        summary: 'At-home observation as part of the agreed care plan.',
+        details: 'Share the doctor’s instructions with us so we can discuss what observations are needed and how updates can be shared with the family.',
+      },
+      {
+        title: 'Live-in & overnight nursing',
+        summary: 'Extended nursing support for families who need more coverage.',
+        details: 'Availability and care hours depend on the patient’s needs and staff schedule. Contact us to discuss an appropriate arrangement.',
+      },
+    ],
   },
   {
-    title: 'Elderly care',
-    description: 'Daily support and company for older family members.',
-    image: 'https://images.pexels.com/photos/7551660/pexels-photo-7551660.jpeg?auto=compress&cs=tinysrgb&w=500',
-    alt: 'Caregiver spending time with an older adult at home',
+    title: 'Daily living & elderly care',
+    items: [
+      {
+        title: 'Elderly care',
+        summary: 'Companionship and everyday assistance at home.',
+        details: 'Care can be discussed around the person’s daily routine, independence and family preferences, with dignity and comfort at the centre.',
+      },
+      {
+        title: 'GDA & patient attendant care',
+        summary: 'Personal support and assistance with day-to-day needs.',
+        details: 'Tell us what support is needed at home, such as help with daily routines or patient assistance, and we’ll discuss suitable coverage.',
+      },
+      {
+        title: 'Dementia & Alzheimer’s care',
+        summary: 'Patient, familiar support for people living with memory loss.',
+        details: 'We’ll talk through routines, supervision needs and what helps the person feel comfortable so the family can explore a suitable care plan.',
+      },
+      {
+        title: 'Disability support',
+        summary: 'Practical assistance shaped around individual needs.',
+        details: 'Share the person’s mobility, daily living and home support requirements. We can discuss available assistance and a practical schedule.',
+      },
+      {
+        title: 'Hourly & respite care',
+        summary: 'Shorter visits or planned breaks for family caregivers.',
+        details: 'Care hours and availability are arranged based on need and staff schedules. Contact us to discuss the times that may work for your family.',
+      },
+    ],
   },
   {
-    title: 'Physiotherapy',
-    description: 'Sessions at home to regain strength and movement.',
-    image: 'https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=500',
-    alt: 'Physiotherapist guiding a rehabilitation exercise',
-  },
-  {
-    title: 'Post surgery care',
-    description: 'Help with recovery at home after an operation.',
-    image: 'https://images.pexels.com/photos/7551658/pexels-photo-7551658.jpeg?auto=compress&cs=tinysrgb&w=500',
-    alt: 'Caregiver assisting a patient recovering in bed',
+    title: 'Recovery & specialist support',
+    items: [
+      {
+        title: 'Post-surgery care',
+        summary: 'Help with the transition from hospital recovery to home.',
+        details: 'We can discuss nursing or patient assistance that follows the discharge instructions and supports the recovery routine at home.',
+      },
+      {
+        title: 'Physiotherapy',
+        summary: 'At-home movement and rehabilitation sessions to discuss.',
+        details: 'Tell us about the clinician’s recommendations and the patient’s goals. We’ll help you check suitable physiotherapy availability.',
+      },
+      {
+        title: 'Stroke recovery support',
+        summary: 'Home assistance for patients and families during recovery.',
+        details: 'Support can be discussed around the person’s daily needs and professional care plan, helping family members coordinate assistance at home.',
+      },
+      {
+        title: 'Cancer care support',
+        summary: 'Compassionate home assistance during ongoing treatment.',
+        details: 'We’ll discuss the patient’s routine and the support requested by the family, then confirm what care may be available.',
+      },
+      {
+        title: 'Palliative & hospice support',
+        summary: 'Comfort-focused support for patients and their families.',
+        details: 'Our team can discuss practical home support with the family and care providers. Availability depends on the support and schedule requested.',
+      },
+    ],
   },
 ];
 
-const additionalServices = [
-  'Cancer care',
-  'Dementia & Alzheimer’s',
-  'Disability care',
-  'Emergency care',
-  'Hospice care',
-  'Hourly care',
-  'Live-in care',
-  'Medication management',
-  'Overnight care',
-  'Palliative care',
-  'Parkinson’s care',
-  'Respite care',
-  'Stroke care',
-  'Surgery support',
-  'Transitions of care',
-  'Transport',
+const faqs = [
+  {
+    question: 'How do I choose the right service?',
+    answer: 'Call us to describe the patient’s needs and routine. We’ll explain the options we can discuss and help confirm availability.',
+  },
+  {
+    question: 'Can care start at a specific time?',
+    answer: 'Start dates and hours depend on the service and staff availability. Contact us with your preferred schedule.',
+  },
+  {
+    question: 'How is the cost decided?',
+    answer: 'Charges vary by service and hours. We’ll explain the expected cost before care begins.',
+  },
 ];
 ---
 
@@ -57,38 +122,19 @@ const additionalServices = [
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">Care for every stage</p>
-      <h1>Home care services</h1>
-      <p>Skilled and compassionate care at home for patients and families in Chandigarh and nearby areas.</p>
+      <h1>Home care that meets you where you are.</h1>
+      <p>Explore nursing, daily assistance and recovery support for patients and families in Chandigarh and nearby areas.</p>
+      <a class="service-hero-cta" href="tel:+919417603664">Call to discuss care <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <section class="page-section">
-    <div class="page-wrap">
-      <h2>How we can help</h2>
-      <div>
-        {featuredServices.map((service) => (
-          <article class="page-service-card">
-            <img src={service.image} alt={service.alt} loading="lazy" decoding="async">
-            <div>
-              <h2>{service.title}</h2>
-              <p>{service.description}</p>
-              <a class="page-link" href={`${base}contact/`}>Ask about this service →</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-  <section class="page-section alt">
-    <div class="page-wrap">
-      <h2>Additional care options</h2>
-      <ul class="page-list">
-        {additionalServices.map((service) => <li>{service}</li>)}
-      </ul>
-      <div class="page-callout">
-        <h2>Not sure what support is right?</h2>
-        <p>Call to discuss the care your family needs.</p>
-        <a class="site-button" href="tel:+919417603664">Call now</a>
-      </div>
-    </div>
-  </section>
+  <TrustSignals />
+  <ExpandableGroups groups={serviceGroups} />
+  <FaqList items={faqs} title="Home care questions" />
+  <ContactPrompt />
+  <ReviewShowcase />
 </SiteLayout>
+
+<style is:global>
+  .page-hero .service-hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:7px;padding:11px 16px;border-radius:99px;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none}
+  .page-hero .service-hero-cta:hover{filter:brightness(1.08)}
+</style>

@@ -1,6 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+import ReviewShowcase from '../components/ReviewShowcase.astro';
 
+const base = import.meta.env.BASE_URL;
 const areas = [
   { name: 'Chandigarh', detail: 'All sectors and Manimajra' },
   { name: 'Mohali', detail: 'Phases and sectors' },
@@ -8,6 +11,12 @@ const areas = [
   { name: 'Zirakpur', detail: 'VIP Road and around' },
   { name: 'Kharar', detail: 'Town and surrounds' },
   { name: 'New Chandigarh', detail: 'Mullanpur side' },
+];
+const services = [
+  { title: '24x7 Home nursing', description: 'Skilled nursing support at home, arranged around the care plan.', image: 'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&cs=tinysrgb&w=500', alt: 'Nursing professional ready to support a patient' },
+  { title: 'Elderly care', description: 'Daily assistance and companionship for older family members.', image: 'https://images.pexels.com/photos/7551660/pexels-photo-7551660.jpeg?auto=compress&cs=tinysrgb&w=500', alt: 'Caregiver spending time with an older adult' },
+  { title: 'Physiotherapy', description: 'At-home movement and rehabilitation sessions to discuss with our team.', image: 'https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=500', alt: 'Physiotherapist guiding an exercise' },
+  { title: 'Post-surgery care', description: 'Support at home while recovering after a procedure.', image: 'https://images.pexels.com/photos/7551658/pexels-photo-7551658.jpeg?auto=compress&cs=tinysrgb&w=500', alt: 'Caregiver assisting a patient recovering in bed' },
 ];
 ---
 
@@ -18,25 +27,80 @@ const areas = [
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">Local care, close to home</p>
-      <h1>Areas we serve</h1>
-      <p>We serve Chandigarh and nearby areas, up to about 10 km beyond the city.</p>
+      <h1>Care in your community</h1>
+      <p>We serve Chandigarh and nearby areas, up to about 10 km beyond the city. Contact us to confirm availability for your neighborhood.</p>
     </div>
   </section>
-  <section class="page-section">
-    <div class="page-wrap">
-      <div class="page-card-grid">
-        {areas.map((area) => (
-          <article class="page-card">
-            <h2>{area.name}</h2>
-            <p>{area.detail}</p>
+  <TrustSignals />
+  <section class="area-section">
+    <div class="area-wrap">
+      <div class="section-heading">
+        <p>Our coverage</p>
+        <h2>Areas we serve</h2>
+      </div>
+      <div class="area-grid">
+        {areas.map((area, index) => (
+          <article class="area-card">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{area.name}</h3><p>{area.detail}</p></div>
           </article>
         ))}
       </div>
-      <div class="page-callout">
-        <h2>Check service availability</h2>
-        <p>Call to confirm care in your neighborhood.</p>
-        <a class="site-button" href="tel:+919417603664">Call now</a>
+    </div>
+  </section>
+  <section class="area-services">
+    <div class="area-wrap">
+      <div class="section-heading">
+        <p>How we can help</p>
+        <h2>Support for home and family</h2>
+      </div>
+      <div class="area-service-grid">
+        {services.map((service) => (
+          <article class="area-service-card">
+            <img src={service.image} alt={service.alt} loading="lazy" decoding="async">
+            <div><h3>{service.title}</h3><p>{service.description}</p><a href={`${base}services/`}>See services <span aria-hidden="true">→</span></a></div>
+          </article>
+        ))}
+        <article class="area-service-card equipment-card">
+          <div class="equipment-icon" aria-hidden="true">✳</div>
+          <div><h3>Medical equipment</h3><p>Ask about hospital beds, wheelchairs and other equipment for home care.</p><a href={`${base}equipment/`}>See medical equipment <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+      <div class="area-contact">
+        <p>Outside these areas?</p>
+        <h2>Live somewhere else?</h2>
+        <a href={`${base}contact/`}>Contact us now <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
+  <ReviewShowcase />
 </SiteLayout>
+
+<style is:global>
+  .area-section,.area-services{padding:42px 0;background:#fff}
+  .area-services{background:var(--alt)}
+  .area-wrap{width:min(1060px,100% - 48px);margin:auto}
+  .section-heading{margin-bottom:18px}
+  .section-heading>p{margin:0 0 5px;color:var(--blue);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .section-heading h2{margin:0;font:400 clamp(1.7rem,3vw,2.4rem)/1.15 Newsreader,Georgia,serif;color:var(--navy)}
+  .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .area-card{display:flex;min-height:94px;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .area-card>span{color:var(--red);font:500 1rem Newsreader,Georgia,serif}
+  .area-card h3{margin:0 0 3px;font:600 .92rem Figtree,system-ui,sans-serif;color:var(--navy)}
+  .area-card p{margin:0;color:#65738a;font-size:.77rem}
+  .area-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .area-service-card{display:grid;grid-template-columns:100px minmax(0,1fr);min-height:144px;gap:16px;align-items:center;padding:14px;border:1px solid #dbe3f0;border-radius:14px;background:#fff}
+  .area-service-card>img{width:100px;height:108px;object-fit:cover}
+  .area-service-card h3{margin:0 0 5px;font:600 .95rem Figtree,system-ui,sans-serif;color:var(--navy)}
+  .area-service-card p{margin:0 0 8px;color:#52627a;font-size:.78rem;line-height:1.45}
+  .area-service-card a,.area-contact a{color:var(--red);font-size:.78rem;font-weight:700;text-decoration:none}
+  .area-service-card a:hover,.area-contact a:hover{text-decoration:underline}
+  .equipment-card{grid-template-columns:64px minmax(0,1fr)}
+  .equipment-icon{display:grid;width:52px;height:52px;place-items:center;border-radius:50%;background:var(--alt);color:var(--blue);font-size:1.4rem}
+  .area-contact{margin-top:24px;padding:22px 24px;border-radius:15px;background:var(--navy);color:#fff}
+  .area-contact p{margin:0 0 3px;color:#bcd0ef;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .area-contact h2{display:inline-block;margin:0 16px 0 0;color:#fff;font:400 1.35rem Newsreader,Georgia,serif}
+  .area-contact a{color:#fff}
+  @media(max-width:760px){.area-wrap{width:calc(100% - 36px)}.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.area-service-grid{grid-template-columns:1fr}}
+  @media(max-width:480px){.area-grid{grid-template-columns:1fr}.area-card{min-height:78px}.area-service-card{grid-template-columns:78px minmax(0,1fr);gap:12px}.area-service-card>img{width:78px;height:90px}.equipment-card{grid-template-columns:54px minmax(0,1fr)}.area-contact h2{display:block;margin-bottom:9px}}
+</style>

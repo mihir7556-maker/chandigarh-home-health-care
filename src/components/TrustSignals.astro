@@ -1,0 +1,30 @@
+<section class="trust-signals" aria-label="Care quality and availability">
+  <div class="trust-inner">
+    <div class="trust-rating">
+      <span class="trust-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+      <span>Rated 5 stars on Google</span>
+    </div>
+    <div class="trust-badges">
+      <span><i aria-hidden="true">✓</i> Verified professionals</span>
+      <span><i aria-hidden="true">◷</i> On-time services</span>
+      <span><i aria-hidden="true">♡</i> Compassionate care</span>
+      <span><i aria-hidden="true">✳</i> Family updates</span>
+    </div>
+    <div class="trust-availability"><b>24/7</b><span>Care and support, whenever your family needs us</span></div>
+  </div>
+</section>
+
+<style is:global>
+  .trust-signals{padding:28px 0;background:var(--bg)}
+  .trust-inner{width:min(1160px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .trust-rating{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:.9rem;font-weight:700}
+  .trust-stars{color:#d98b00;font-size:1.2rem;letter-spacing:.1em;white-space:nowrap}
+  .trust-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .trust-badges span{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-size:.75rem;font-weight:600;white-space:nowrap}
+  .trust-badges i{color:var(--red);font-size:.95rem;font-style:normal}
+  .trust-availability{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:var(--navy);color:#fff}
+  .trust-availability b{font:600 1rem Newsreader,Georgia,serif}
+  .trust-availability span{max-width:150px;font-size:.68rem;line-height:1.25}
+  @media(max-width:900px){.trust-inner{justify-content:center}.trust-rating{flex:1 1 100%;justify-content:center}.trust-availability{margin:auto}}
+  @media(max-width:560px){.trust-inner{width:calc(100% - 36px);gap:12px}.trust-badges{gap:6px}.trust-badges span{font-size:.68rem;padding:6px 8px}.trust-rating{font-size:.82rem}.trust-availability{border-radius:16px}}
+</style>

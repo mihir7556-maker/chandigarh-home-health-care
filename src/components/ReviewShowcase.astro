@@ -1,0 +1,145 @@
+---
+const { ticker = false } = Astro.props;
+const firstTicker = [
+  'The nursing staff was professional, punctual, and very caring towards the patient.',
+  'The team explained everything clearly and maintained proper hygiene.',
+  'The staff is professional, experienced, and attentive to medical needs.',
+  'Their dedication gives the family complete peace of mind.',
+  'Having IV injections at home made a massive difference in my recovery.',
+];
+const secondTicker = [
+  'The professionals arrived on time and made treatment smooth.',
+  'Jashanpreet was kind and professional, and handled my IV treatment with great care.',
+  'The staff is cooperative and attentive to patients’ needs.',
+  'Personalized care helped my mother, with clear explanations from the team.',
+  'The caregivers are punctual and treat patients with kindness and respect.',
+];
+const reviews = [
+  {
+    quote: 'Excellent nursing care services! The staff is professional, experienced, and very attentive to the patient’s medical needs. We are very satisfied with their home care support.',
+    author: 'Gurpreet Sonam',
+  },
+  {
+    quote: 'Exceptional home healthcare service in Chandigarh! The nursing staff is highly professional, compassionate, and punctual. Their dedication gives complete peace of mind.',
+    author: 'Hardeep Cheema',
+  },
+  {
+    quote: 'Having IV injections at home made a massive difference in my recovery. The professionals arrived right on time, maintained strict hygiene, and made the process smooth.',
+    author: 'Abhishek Mahajan',
+  },
+  {
+    quote: 'Jashanpreet is very kind and professional. He handled my IV treatment with great care and a gentle technique.',
+    author: 'Shelly Sharma',
+  },
+];
+---
+
+{ticker && (
+  <section class="review-ticker" aria-label="Family review highlights">
+    {[firstTicker, secondTicker].map((row, index) => (
+      <div class:list={['ticker-row', index === 1 && 'reverse']}>
+        <div class="ticker-track">
+          {[0, 1].map(() => (
+            <div class="ticker-group" aria-hidden={index === 1 ? 'true' : undefined}>
+              {row.map((quote) => <span>{quote}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+)}
+
+<section class="review-showcase" aria-labelledby="page-reviews-heading">
+  <div class="review-showcase-inner">
+    <p class="review-kicker">Kind words from families</p>
+    <h2 id="page-reviews-heading">Care that feels personal</h2>
+    <p class="review-intro">A few experiences shared by families who chose care at home.</p>
+    <div class="review-strip" aria-label="Testimonials; scroll horizontally to read more" tabindex="0">
+      {reviews.map((review) => (
+        <article class="review-item">
+          <p class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>{review.quote}</blockquote>
+          <p class="review-author">{review.author}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const scroller = document.querySelector('.review-strip');
+  if (scroller) {
+    let pauseUntil = 0;
+    let dragStartX = 0;
+    let dragScrollLeft = 0;
+    let dragging = false;
+    const pause = () => { pauseUntil = performance.now() + 9000; };
+    scroller.addEventListener('pointerdown', event => {
+      pause();
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      dragging = true;
+      dragStartX = event.clientX;
+      dragScrollLeft = scroller.scrollLeft;
+      scroller.setPointerCapture(event.pointerId);
+      scroller.classList.add('dragging');
+    });
+    scroller.addEventListener('pointermove', event => {
+      if (dragging) scroller.scrollLeft = dragScrollLeft - (event.clientX - dragStartX);
+    });
+    const stopDrag = event => {
+      if (!dragging) return;
+      dragging = false;
+      scroller.classList.remove('dragging');
+      if (scroller.hasPointerCapture(event.pointerId)) scroller.releasePointerCapture(event.pointerId);
+    };
+    scroller.addEventListener('pointerup', stopDrag);
+    scroller.addEventListener('pointercancel', stopDrag);
+    scroller.addEventListener('wheel', pause, { passive: true });
+    scroller.addEventListener('keydown', pause);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      Array.from(scroller.children).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        scroller.append(clone);
+      });
+      const loopWidth = scroller.scrollWidth / 2;
+      let previousFrame = 0;
+      const advance = now => {
+        if (previousFrame && now > pauseUntil && !scroller.matches(':hover') && !scroller.contains(document.activeElement)) {
+          scroller.scrollLeft += (now - previousFrame) * .018;
+          if (scroller.scrollLeft >= loopWidth) scroller.scrollLeft -= loopWidth;
+        }
+        previousFrame = now;
+        requestAnimationFrame(advance);
+      };
+      requestAnimationFrame(advance);
+    }
+  }
+</script>
+
+<style is:global>
+  .review-showcase{padding:52px 0;background:var(--alt);text-align:center}
+  .review-showcase-inner{width:min(1160px,100% - 48px);margin:auto}
+  .review-kicker{margin:0 0 8px;color:var(--blue);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .review-showcase h2{margin:0 0 10px;font:400 clamp(1.8rem,3.5vw,2.7rem)/1.1 Newsreader,Georgia,serif;color:var(--head)}
+  .review-intro{margin:0 auto 22px;color:var(--ink);font-size:.9rem}
+  .review-strip{display:flex;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none;scroll-behavior:auto;cursor:grab;overscroll-behavior-inline:contain}
+  .review-strip::-webkit-scrollbar{display:none}
+  .review-strip:active,.review-strip.dragging{cursor:grabbing}
+  .review-strip.dragging{user-select:none}
+  .review-item{display:flex;flex:0 0 clamp(290px,37vw,420px);min-height:200px;flex-direction:column;align-items:flex-start;gap:9px;padding:12px 24px;border:0;border-right:1px solid var(--line);text-align:left}
+  .review-item .review-stars{margin:0;color:#d98b00;font:600 1rem/1 Figtree,system-ui,sans-serif;letter-spacing:.12em}
+  .review-item blockquote{flex:1;margin:0;font:400 .9rem/1.55 Figtree,system-ui,sans-serif;color:var(--ink)}
+  .review-item .review-author{margin:0;font-size:.82rem;font-weight:700}
+  .review-ticker{overflow:hidden;padding:12px 0;background:#fff}
+  .ticker-row{overflow:hidden;white-space:nowrap}
+  .ticker-row+.ticker-row{margin-top:8px}
+  .ticker-track{display:flex;width:max-content;animation:review-ticker 58s linear infinite}
+  .ticker-row.reverse .ticker-track{animation-direction:reverse;animation-duration:64s}
+  .ticker-group{display:flex;flex:none;align-items:center}
+  .ticker-group span{margin:0 7px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;color:var(--navy);font-size:.78rem;line-height:1.4}
+  @keyframes review-ticker{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.review-strip{scroll-behavior:auto}}
+  @media(max-width:560px){.review-showcase{padding:40px 0}.review-showcase-inner{width:calc(100% - 36px)}.review-item{flex-basis:85vw;padding-inline:18px}.ticker-group span{font-size:.72rem}}
+</style>

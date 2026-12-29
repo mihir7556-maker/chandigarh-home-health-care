@@ -1,0 +1,35 @@
+---
+const { items, title = 'Questions families ask' } = Astro.props;
+---
+
+<section class="page-faq" aria-labelledby="page-faq-heading">
+  <div class="page-faq-inner">
+    <div class="page-faq-heading">
+      <p>Good to know</p>
+      <h2 id="page-faq-heading">{title}</h2>
+    </div>
+    <div class="page-faq-list">
+      {items.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .page-faq{padding:50px 0;background:#fff}
+  .page-faq-inner{display:grid;width:min(1000px,100% - 48px);grid-template-columns:.8fr 1.2fr;gap:45px;margin:auto}
+  .page-faq-heading p{margin:0 0 8px;color:var(--blue);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .page-faq-heading h2{margin:0;font:400 clamp(1.8rem,3.2vw,2.45rem)/1.15 Newsreader,Georgia,serif;color:var(--head)}
+  .page-faq-list details{border-bottom:1px solid var(--line);padding:15px 0}
+  .page-faq-list details:first-child{border-top:1px solid var(--line)}
+  .page-faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;color:var(--navy);font-size:.94rem;font-weight:600;list-style:none}
+  .page-faq-list summary::-webkit-details-marker{display:none}
+  .page-faq-list summary::after{content:"+";color:var(--red);font-size:1.3rem;font-weight:400;transition:transform .2s}
+  .page-faq-list details[open] summary::after{transform:rotate(45deg)}
+  .page-faq-list details p{margin:10px 28px 0 0;color:#52627a;font-size:.86rem;line-height:1.55}
+  @media(max-width:700px){.page-faq{padding:38px 0}.page-faq-inner{width:calc(100% - 36px);grid-template-columns:1fr;gap:18px}}
+</style>

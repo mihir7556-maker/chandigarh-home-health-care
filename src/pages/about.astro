@@ -1,29 +1,75 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import ReviewShowcase from '../components/ReviewShowcase.astro';
 
 const base = import.meta.env.BASE_URL;
+const qualifications = [
+  'B.Sc. Nursing',
+  'ICN Course · Max Super Speciality Hospital',
+  'CCN · IGNOU',
+  'PILBS Mohali',
+];
 ---
 
 <SiteLayout
   title="About us"
-  description="Learn about the mission and compassionate care behind Chandigarh Home Health Care."
+  description="Meet Jashanpreet Singh Talwar and learn about the compassionate care mission behind Chandigarh Home Health Care."
 >
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">Our story</p>
       <h1>Care at home, built on compassion</h1>
-      <p>We believe every patient deserves respect, attention and quality care at home.</p>
+      <p>Professional nursing care and patient assistance, brought into the comfort of home.</p>
     </div>
   </section>
-  <section class="page-section">
-    <div class="page-wrap page-about">
-      <img src={`${base}founder-photo-chhc.jpeg`} alt="Jashan, founder of Chandigarh Home Health Care" loading="lazy" decoding="async">
-      <div>
-        <h2>A commitment to dignified care</h2>
-        <p>My mission is not just to provide nursing or GDA services; it is to provide care with compassion, dignity, responsibility, and trust.</p>
+  <section class="founder-section">
+    <div class="founder-layout">
+      <div class="founder-portrait">
+        <img src={`${base}founder-photo-chhc.jpeg`} alt="Jashanpreet Singh Talwar, founder of Chandigarh Home Health Care" loading="lazy" decoding="async">
+        <div class="founder-caption"><span>Founder</span><strong>Jashanpreet Singh Talwar</strong></div>
+      </div>
+      <div class="founder-story">
+        <p class="founder-kicker">A commitment to dignified care</p>
+        <h2>Making quality care feel closer to home.</h2>
+        <p>I started Chandigarh Home Health Care with a vision to make quality healthcare accessible to every patient in the comfort of their own home.</p>
+        <p>During my journey in the healthcare field, I realised that many patients, elderly people, and individuals recovering from illness need continuous care, emotional support, and professional medical assistance. However, families often struggle to find reliable, trained, and compassionate healthcare professionals for their loved ones.</p>
+        <p>I wanted to bridge this gap by creating a service that brings professional nursing care and patient assistance directly to people’s homes.</p>
+        <p>My mission is not just to provide nursing staff or GDA services; it is to provide care with compassion, dignity, responsibility, and trust.</p>
         <p>I believe every patient deserves respect, attention, and quality care, regardless of their age or medical condition.</p>
-        <p><strong>Jashan</strong><br>Founder, Chandigarh Home Health Care</p>
+        <p>Chandigarh Home Health Care was started not just as a business, but as a commitment to serve humanity and make a positive difference in people’s lives.</p>
+        <div class="qualification-list" aria-label="Founder qualifications">
+          {qualifications.map((qualification) => <span>{qualification}</span>)}
+        </div>
       </div>
     </div>
   </section>
+  <section class="founder-actions-section">
+    <div class="founder-ctas">
+      <a href={`${base}services/`}>See services <span aria-hidden="true">→</span></a>
+      <a href={`${base}equipment/`}>See medical equipment <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <ReviewShowcase />
 </SiteLayout>
+
+<style is:global>
+  .founder-section{padding:42px 0 64px;background:#fff}
+  .founder-actions-section{padding:0 24px 36px}
+  .founder-actions-section .founder-ctas{width:min(1120px,100%);justify-content:center;margin:0 auto}
+  .founder-layout{display:grid;width:min(1120px,100% - 48px);grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,72px);align-items:start;margin:auto}
+  .founder-portrait{position:sticky;top:112px}
+  .founder-portrait img{display:block;width:100%;height:480px;object-fit:cover;object-position:center 35%;border-radius:4px}
+  .founder-caption{display:flex;flex-direction:column;gap:3px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .founder-caption span,.founder-kicker{color:var(--blue);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .founder-caption strong{font:500 1.35rem Newsreader,Georgia,serif;color:var(--navy)}
+  .founder-story h2{margin:0 0 17px;font:400 clamp(1.8rem,3vw,2.45rem)/1.15 Newsreader,Georgia,serif;color:var(--navy)}
+  .founder-kicker{margin:0 0 8px}
+  .founder-story>p:not(.founder-kicker){margin:0 0 13px;color:#34445d;font-size:.91rem;line-height:1.72}
+  .qualification-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .qualification-list span{padding:8px 11px;border:1px solid var(--line);border-radius:99px;background:var(--alt);color:var(--navy);font-size:.73rem;font-weight:600}
+  .founder-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .founder-ctas a{display:inline-flex;min-height:42px;align-items:center;gap:9px;padding:10px 15px;border-radius:99px;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;text-decoration:none}
+  .founder-ctas a+a{background:var(--navy)}
+  .founder-ctas a:hover{filter:brightness(1.1)}
+  @media(max-width:760px){.founder-layout{width:calc(100% - 36px);grid-template-columns:1fr;gap:24px}.founder-portrait{position:relative;top:auto;max-width:420px;margin:auto}.founder-portrait img{height:390px}.founder-story>p:not(.founder-kicker){font-size:.88rem}}
+</style>
