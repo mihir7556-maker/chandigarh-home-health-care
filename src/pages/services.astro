@@ -1,0 +1,94 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const featuredServices = [
+  {
+    title: '24x7 Home nursing',
+    description: 'Injections, dressings and monitoring as advised by your doctor.',
+    image: 'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&cs=tinysrgb&w=500',
+    alt: 'Healthcare professional ready to provide skilled home nursing',
+  },
+  {
+    title: 'Elderly care',
+    description: 'Daily support and company for older family members.',
+    image: 'https://images.pexels.com/photos/7551660/pexels-photo-7551660.jpeg?auto=compress&cs=tinysrgb&w=500',
+    alt: 'Caregiver spending time with an older adult at home',
+  },
+  {
+    title: 'Physiotherapy',
+    description: 'Sessions at home to regain strength and movement.',
+    image: 'https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=500',
+    alt: 'Physiotherapist guiding a rehabilitation exercise',
+  },
+  {
+    title: 'Post surgery care',
+    description: 'Help with recovery at home after an operation.',
+    image: 'https://images.pexels.com/photos/7551658/pexels-photo-7551658.jpeg?auto=compress&cs=tinysrgb&w=500',
+    alt: 'Caregiver assisting a patient recovering in bed',
+  },
+];
+
+const additionalServices = [
+  'Cancer care',
+  'Dementia & Alzheimer’s',
+  'Disability care',
+  'Emergency care',
+  'Hospice care',
+  'Hourly care',
+  'Live-in care',
+  'Medication management',
+  'Overnight care',
+  'Palliative care',
+  'Parkinson’s care',
+  'Respite care',
+  'Stroke care',
+  'Surgery support',
+  'Transitions of care',
+  'Transport',
+];
+---
+
+<SiteLayout
+  title="Home care services"
+  description="Explore home nursing, elderly care, physiotherapy, post-surgery support and other home care services in Chandigarh."
+>
+  <section class="page-hero">
+    <div class="page-wrap">
+      <p class="page-kicker">Care for every stage</p>
+      <h1>Home care services</h1>
+      <p>Skilled and compassionate care at home for patients and families in Chandigarh and nearby areas.</p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="page-wrap">
+      <h2>How we can help</h2>
+      <div>
+        {featuredServices.map((service) => (
+          <article class="page-service-card">
+            <img src={service.image} alt={service.alt} loading="lazy" decoding="async">
+            <div>
+              <h2>{service.title}</h2>
+              <p>{service.description}</p>
+              <a class="page-link" href={`${base}contact/`}>Ask about this service →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="page-section alt">
+    <div class="page-wrap">
+      <h2>Additional care options</h2>
+      <ul class="page-list">
+        {additionalServices.map((service) => <li>{service}</li>)}
+      </ul>
+      <div class="page-callout">
+        <h2>Not sure what support is right?</h2>
+        <p>Call to discuss the care your family needs.</p>
+        <a class="site-button" href="tel:+919417603664">Call now</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
