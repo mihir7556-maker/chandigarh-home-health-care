@@ -1,5 +1,6 @@
 ---
 const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang="en">
@@ -13,16 +14,16 @@ const { title, description } = Astro.props;
   <body id="top">
     <header>
       <div class="w">
-        <a class="brand" href="/" aria-label="Chandigarh Home Health Care home">
-          <img src="/chandigarh-home-health-care-logo.jpeg" alt="">
+        <a class="brand" href={base} aria-label="Chandigarh Home Health Care home">
+          <img src={`${base}chandigarh-home-health-care-logo.jpeg`} alt="">
           <span><b>Chandigarh</b><small>Home Health Care</small></span>
         </a>
         <nav id="menu" aria-label="Main navigation">
-          <a href="/services/">Services</a>
-          <a href="/equipment/">Medical equipment</a>
-          <a href="/areas/">Areas we serve</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
+          <a href={`${base}services/`}>Services</a>
+          <a href={`${base}equipment/`}>Medical equipment</a>
+          <a href={`${base}areas/`}>Areas we serve</a>
+          <a href={`${base}about/`}>About</a>
+          <a href={`${base}contact/`}>Contact</a>
           <div class="menucalls">
             <a class="btn" href="tel:+919417603664">Call now</a>
             <a class="btn jobs" href="tel:+919417603664">Call now for Jobs</a>
@@ -47,12 +48,12 @@ const { title, description } = Astro.props;
         <div class="site-footer-columns">
           <div>
             <h2>Explore</h2>
-            <a href="/">Home</a>
-            <a href="/services/">Services</a>
-            <a href="/equipment/">Medical equipment</a>
-            <a href="/areas/">Areas we serve</a>
-            <a href="/about/">About us</a>
-            <a href="/contact/">Contact</a>
+            <a href={base}>Home</a>
+            <a href={`${base}services/`}>Services</a>
+            <a href={`${base}equipment/`}>Medical equipment</a>
+            <a href={`${base}areas/`}>Areas we serve</a>
+            <a href={`${base}about/`}>About us</a>
+            <a href={`${base}contact/`}>Contact</a>
           </div>
           <div>
             <h2>Get in touch</h2>

@@ -1,6 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 
+const base = import.meta.env.BASE_URL;
+
 const featuredServices = [
   {
     title: '24x7 Home nursing',
@@ -69,7 +71,7 @@ const additionalServices = [
             <div>
               <h2>{service.title}</h2>
               <p>{service.description}</p>
-              <a class="page-link" href="/contact/">Ask about this service →</a>
+              <a class="page-link" href={`${base}contact/`}>Ask about this service →</a>
             </div>
           </article>
         ))}
