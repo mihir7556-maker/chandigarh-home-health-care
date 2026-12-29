@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const areas = [
+  { name: 'Chandigarh', detail: 'All sectors and Manimajra' },
+  { name: 'Mohali', detail: 'Phases and sectors' },
+  { name: 'Panchkula', detail: 'Sectors and nearby' },
+  { name: 'Zirakpur', detail: 'VIP Road and around' },
+  { name: 'Kharar', detail: 'Town and surrounds' },
+  { name: 'New Chandigarh', detail: 'Mullanpur side' },
+];
+---
+
+<SiteLayout
+  title="Areas we serve"
+  description="See the Chandigarh and nearby areas served by Chandigarh Home Health Care."
+>
+  <section class="page-hero">
+    <div class="page-wrap">
+      <p class="page-kicker">Local care, close to home</p>
+      <h1>Areas we serve</h1>
+      <p>We serve Chandigarh and nearby areas, up to about 10 km beyond the city.</p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="page-wrap">
+      <div class="page-card-grid">
+        {areas.map((area) => (
+          <article class="page-card">
+            <h2>{area.name}</h2>
+            <p>{area.detail}</p>
+          </article>
+        ))}
+      </div>
+      <div class="page-callout">
+        <h2>Check service availability</h2>
+        <p>Call to confirm care in your neighborhood.</p>
+        <a class="site-button" href="tel:+919417603664">Call now</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
