@@ -1,31 +1,143 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+import ExpandableGroups from '../components/ExpandableGroups.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import ReviewShowcase from '../components/ReviewShowcase.astro';
+
+const equipmentGroups = [
+  {
+    title: 'Beds & bedside support',
+    items: [
+      {
+        title: 'Hospital beds',
+        summary: 'Ask about bed options for recovery and care at home.',
+        details: 'Bed types and current availability can vary. Tell us about the room and the patient’s needs so we can discuss suitable options.',
+      },
+      {
+        title: 'Adjustable bed options',
+        summary: 'Discuss bed features that may support daily care routines.',
+        details: 'We can confirm which adjustable options are currently available and discuss delivery, setup and rental terms where offered.',
+      },
+      {
+        title: 'Pressure-relief mattresses',
+        summary: 'Ask about mattress options for extended bed rest.',
+        details: 'Mattress requirements depend on individual clinical needs. Please discuss suitability with the patient’s healthcare provider and ask us about availability.',
+      },
+      {
+        title: 'Bedside tables',
+        summary: 'Convenient bedside surfaces for home-care essentials.',
+        details: 'Ask our team whether a bedside table is available alongside other equipment and what dimensions may suit the home.',
+      },
+      {
+        title: 'Bed rails & accessories',
+        summary: 'Ask about accessories compatible with available beds.',
+        details: 'Equipment should be selected and used with appropriate guidance. Contact us to confirm current options and compatibility.',
+      },
+    ],
+  },
+  {
+    title: 'Mobility & daily assistance',
+    items: [
+      {
+        title: 'Wheelchairs',
+        summary: 'Ask about wheelchair options for home and everyday use.',
+        details: 'Availability and fit vary by model and individual needs. Tell us what the chair will be used for so we can discuss options.',
+      },
+      {
+        title: 'Walkers',
+        summary: 'Support for discussing mobility aids for home use.',
+        details: 'A healthcare professional can advise which mobility aid is appropriate. Contact us to ask what options may be available.',
+      },
+      {
+        title: 'Walking sticks',
+        summary: 'Ask about simple mobility support options.',
+        details: 'The right aid depends on the user’s needs and fit. Ask our team about current availability and check suitability with a clinician.',
+      },
+      {
+        title: 'Commode chairs',
+        summary: 'Discuss bedside toileting equipment for home care.',
+        details: 'Ask us about available models and sizing. Safe placement and use should be considered with the patient’s mobility and home setup.',
+      },
+      {
+        title: 'Transfer aids',
+        summary: 'Ask about equipment that may assist supported transfers.',
+        details: 'Transfer equipment requires appropriate assessment and training. We can discuss availability; consult a care professional about safe use.',
+      },
+    ],
+  },
+  {
+    title: 'Monitoring & respiratory equipment',
+    items: [
+      {
+        title: 'Blood pressure monitors',
+        summary: 'Ask about home monitoring devices and availability.',
+        details: 'Device options and availability can change. Follow the healthcare provider’s instructions for taking and recording readings.',
+      },
+      {
+        title: 'Pulse oximeters',
+        summary: 'Ask about fingertip oxygen-monitoring devices.',
+        details: 'A reading is not a diagnosis. Ask a healthcare provider how to interpret results and contact us to check equipment availability.',
+      },
+      {
+        title: 'Glucometers',
+        summary: 'Ask about blood glucose monitoring devices.',
+        details: 'We can discuss whether a device is available. Patients should follow their clinician’s advice for testing and interpreting readings.',
+      },
+      {
+        title: 'Nebulizers',
+        summary: 'Ask about nebulizer equipment options for home use.',
+        details: 'Use respiratory equipment only as directed by a healthcare provider. Contact us to ask about current availability and instructions.',
+      },
+      {
+        title: 'Oxygen concentrators',
+        summary: 'Ask whether oxygen equipment is available for your needs.',
+        details: 'Oxygen therapy must be prescribed and guided by a qualified clinician. Ask us about availability after discussing the need with the care provider.',
+      },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: 'Can I rent medical equipment?',
+    answer: 'Rental options and availability depend on the item. Contact us to discuss current options and terms.',
+  },
+  {
+    question: 'How do I know which equipment is suitable?',
+    answer: 'Ask the patient’s healthcare provider about suitability. We can then discuss equipment options and availability.',
+  },
+  {
+    question: 'Do you deliver and set up equipment?',
+    answer: 'Delivery and setup depend on the equipment and location. We’ll confirm what is available when you enquire.',
+  },
+];
 ---
 
 <SiteLayout
   title="Medical equipment"
-  description="Learn about medical equipment available for care at home in Chandigarh."
+  description="Ask about hospital beds, wheelchairs and other medical equipment for care at home in Chandigarh."
 >
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">Support for care at home</p>
-      <h1>Medical equipment</h1>
-      <p>Hospital beds, wheelchairs and other equipment to support care in the comfort of home.</p>
+      <h1>Equipment for a more supported home.</h1>
+      <p>Explore equipment categories and contact us to confirm current availability, delivery and rental options.</p>
+      <a class="equipment-hero-cta" href="tel:+919417603664">Call about equipment <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <section class="page-section">
-    <div class="page-wrap">
-      <h2>Equipment for home care</h2>
-      <div class="page-card-grid">
-        <article class="page-card"><h3>Hospital beds</h3><p>Ask us about bed options for care and recovery at home.</p></article>
-        <article class="page-card"><h3>Wheelchairs</h3><p>Contact us to discuss wheelchair availability for your needs.</p></article>
-        <article class="page-card"><h3>Other equipment</h3><p>Tell us what equipment would make care at home easier.</p></article>
-      </div>
-      <div class="page-callout">
-        <h2>Ask about availability</h2>
-        <p>Equipment options and availability can be discussed by phone.</p>
-        <a class="site-button" href="tel:+919417603664">Call about equipment</a>
-      </div>
-    </div>
-  </section>
+  <TrustSignals />
+  <p class="equipment-note">Availability varies. Please ask a healthcare professional about equipment suitability for the patient.</p>
+  <ExpandableGroups groups={equipmentGroups} detailLabel="Ask about availability" />
+  <FaqList items={faqs} title="Equipment questions" />
+  <ContactPrompt />
+  <ReviewShowcase />
 </SiteLayout>
+
+<style is:global>
+  .page-hero .equipment-hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:7px;padding:11px 16px;border-radius:99px;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none}
+  .page-hero .equipment-hero-cta:hover{filter:brightness(1.08)}
+  .equipment-note{width:min(1160px,100% - 48px);margin:0 auto;padding:10px 14px;border-left:3px solid var(--blue);background:#fff;color:#52627a;font-size:.79rem}
+  @media(max-width:560px){.equipment-note{width:calc(100% - 36px)}}
+</style>

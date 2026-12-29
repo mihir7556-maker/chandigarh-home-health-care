@@ -1,5 +1,27 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import TrustSignals from '../components/TrustSignals.astro';
+import ReviewShowcase from '../components/ReviewShowcase.astro';
+import FaqList from '../components/FaqList.astro';
+
+const faqs = [
+  {
+    question: 'How soon can care start?',
+    answer: 'Timing depends on the support needed and staff availability. Call us with your preferred start date and we’ll discuss the options.',
+  },
+  {
+    question: 'How are care professionals matched?',
+    answer: 'We’ll ask about the patient’s needs and routine, then discuss the suitable care options and who may be available.',
+  },
+  {
+    question: 'What does home care cost?',
+    answer: 'Costs vary by service and hours. We’ll explain the expected charges before care begins.',
+  },
+  {
+    question: 'Do you serve my neighborhood?',
+    answer: 'We serve Chandigarh and nearby areas. Contact us to confirm availability for your location.',
+  },
+];
 ---
 
 <SiteLayout
@@ -9,31 +31,88 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">We’re here to help</p>
-      <h1>Get in touch</h1>
-      <p>Call or email us to discuss care options, availability and the support your family needs.</p>
+      <h1>Let’s talk about care</h1>
+      <p>Call or email us to discuss availability and the support your family needs.</p>
     </div>
   </section>
-  <section class="page-section">
-    <div class="page-wrap page-contact-grid">
-      <article class="page-card page-contact-card">
-        <h2>Call us</h2>
-        <p>Available 24 hours.</p>
-        <a href="tel:+919417603664">+91 94176 03664</a>
-      </article>
-      <article class="page-card page-contact-card">
-        <h2>Email us</h2>
-        <p>Send us your questions about home care.</p>
-        <a href="mailto:chandigarhhomehealthcare@gmail.com">chandigarhhomehealthcare@gmail.com</a>
-      </article>
-    </div>
-  </section>
-  <section class="page-section alt">
-    <div class="page-wrap">
-      <div class="page-callout">
-        <h2>Need urgent emergency help?</h2>
-        <p>This is not an emergency service. In an emergency, call 112.</p>
-        <a class="site-button" href="tel:112">Call 112</a>
+  <section class="contact-section">
+    <div class="contact-info-card">
+      <div class="contact-info-grid">
+        <div class="contact-info-item">
+          <span class="contact-label">Speak with our team</span>
+          <a href="tel:+919417603664">+91 94176 03664</a>
+          <span>Call anytime, day or night</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-label">Send us an email</span>
+          <a href="mailto:chandigarhhomehealthcare@gmail.com">chandigarhhomehealthcare@gmail.com</a>
+          <span>We’ll get back to your enquiry</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-label">Here whenever you need us</span>
+          <strong>24-hour availability</strong>
+          <span>Call to check service availability</span>
+        </div>
+      </div>
+      <div class="contact-info-actions">
+        <a href="tel:+919417603664">Call now</a>
+        <a href="tel:+919417603664">Call now for Jobs</a>
       </div>
     </div>
   </section>
+  <section class="contact-founder-section" aria-labelledby="contact-founder-heading">
+    <div class="contact-founder-layout">
+      <div class="contact-founder-portrait">
+        <img src={`${import.meta.env.BASE_URL}founder-photo-chhc.jpeg`} alt="Founder Jashan of Chandigarh Home Health Care" loading="lazy" decoding="async">
+        <div class="contact-founder-caption"><strong>Jashan</strong><span>Founder, Chandigarh Home Health Care</span></div>
+      </div>
+      <div class="contact-founder-copy">
+        <p>Our story</p>
+        <h2 id="contact-founder-heading">Care at home, built on compassion</h2>
+        <p>My mission is not just to provide nursing or GDA services; it is to provide care with compassion, dignity, responsibility, and trust. I believe every patient deserves respect, attention, and quality care, regardless of their age or medical condition.</p>
+      </div>
+    </div>
+  </section>
+  <TrustSignals />
+  <ReviewShowcase ticker={true} />
+  <FaqList items={faqs} />
+  <section class="emergency-note">
+    <div class="emergency-note-inner">
+      <p>For emergencies</p>
+      <h2>We’re not an emergency service.</h2>
+      <span>If someone needs urgent medical help in India, call 112.</span>
+      <a href="tel:112">Call 112 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </SiteLayout>
+
+<style is:global>
+  .contact-section{padding:8px 0 28px;background:var(--bg)}
+  .contact-info-card{width:min(1000px,100% - 48px);margin:auto;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 36px #071f4d0b}
+  .contact-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .contact-info-item{display:flex;min-width:0;flex-direction:column;gap:5px}
+  .contact-label{color:#63728a;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .contact-info-item>a,.contact-info-item strong{color:var(--navy);font-size:.93rem;font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+  .contact-info-item>span:last-child{color:#65738a;font-size:.78rem}
+  .contact-info-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .contact-info-actions a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:10px 18px;border-radius:99px;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none}
+  .contact-info-actions a+a{border:1px solid var(--navy);background:#fff;color:var(--navy)}
+  .contact-founder-section{padding:22px 0 34px;background:var(--bg)}
+  .contact-founder-layout{display:grid;width:min(1000px,100% - 48px);grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);align-items:center;gap:clamp(24px,5vw,56px);margin:auto;padding:clamp(20px,4vw,40px);border-radius:22px;background:var(--alt)}
+  .contact-founder-portrait{position:relative;width:min(100%,300px);justify-self:center}
+  .contact-founder-portrait img{display:block;width:100%;height:360px;object-fit:cover;object-position:center 38%;border-radius:0}
+  .contact-founder-caption{position:absolute;right:50%;bottom:-14px;display:flex;min-width:max-content;flex-direction:column;gap:2px;transform:translateX(50%);padding:10px 16px;border-radius:12px;background:#fff;box-shadow:0 12px 28px #071f4d1c;text-align:center}
+  .contact-founder-caption strong{font:500 1.25rem Newsreader,Georgia,serif;color:var(--navy)}
+  .contact-founder-caption span{font-size:.72rem;color:#63728a}
+  .contact-founder-copy>p:first-child{margin:0 0 8px;color:var(--blue);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .contact-founder-copy h2{margin:0 0 14px;font:400 clamp(1.8rem,3vw,2.45rem)/1.15 Newsreader,Georgia,serif;color:var(--navy)}
+  .contact-founder-copy>p:last-child{margin:0;color:#34445d;font-size:.91rem;line-height:1.72}
+  .emergency-note{padding:38px 24px;background:var(--bg)}
+  .emergency-note-inner{width:min(1000px,100%);margin:auto;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .emergency-note p{margin:0 0 5px;color:var(--red);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .emergency-note h2{margin:0 0 5px;font:500 1.25rem Newsreader,Georgia,serif;color:var(--navy)}
+  .emergency-note span{color:#65738a;font-size:.83rem}
+  .emergency-note a{float:right;color:var(--red);font-size:.83rem;font-weight:700;text-decoration:none}
+  .emergency-note a:hover{text-decoration:underline}
+  @media(max-width:760px){.contact-info-card,.contact-founder-layout{width:calc(100% - 36px)}.contact-info-card{padding:22px}.contact-info-grid{grid-template-columns:1fr;gap:18px}.contact-founder-layout{grid-template-columns:1fr;gap:30px;padding:24px}.contact-founder-portrait img{height:390px}.contact-founder-copy{text-align:center}.emergency-note-inner{padding:20px}.emergency-note a{float:none;display:inline-block;margin-top:10px}}
+</style>
