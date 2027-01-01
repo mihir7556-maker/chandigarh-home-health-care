@@ -6,6 +6,8 @@ import FaqList from '../components/FaqList.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
 import ReviewShowcase from '../components/ReviewShowcase.astro';
 
+const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500`;
+
 const serviceGroups = [
   {
     title: 'Nursing & clinical support',
@@ -14,56 +16,90 @@ const serviceGroups = [
         title: '24x7 home nursing',
         summary: 'Nursing support arranged for day, night or continuous care.',
         details: 'We’ll discuss the patient’s needs, the care plan and the schedule with your family to find an appropriate home nursing arrangement.',
+        image: photo(6129681),
+        alt: 'Healthcare professional ready to provide skilled home nursing',
       },
       {
         title: 'Injections & wound dressings',
         summary: 'Support with procedures as advised by the treating doctor.',
         details: 'Tell us what care has been prescribed and when it is needed. Our team can discuss suitable nursing support and availability.',
+        image: photo(6129681),
+        alt: 'Healthcare professional ready to provide skilled home nursing',
       },
       {
         title: 'Medication routine support',
         summary: 'Help following the routine set by your healthcare provider.',
         details: 'We can discuss assistance that helps patients and families keep to the prescribed medication schedule. Any changes should be made by the treating clinician.',
+        image: photo(6129681),
+        alt: 'Healthcare professional ready to provide skilled home nursing',
       },
       {
         title: 'Vital signs observation',
         summary: 'At-home observation as part of the agreed care plan.',
         details: 'Share the doctor’s instructions with us so we can discuss what observations are needed and how updates can be shared with the family.',
+        image: photo(8670204),
+        alt: 'Digital blood pressure monitor for home health checks',
       },
       {
         title: 'Live-in & overnight nursing',
         summary: 'Extended nursing support for families who need more coverage.',
         details: 'Availability and care hours depend on the patient’s needs and staff schedule. Contact us to discuss an appropriate arrangement.',
+        image: photo(6129681),
+        alt: 'Healthcare professional ready to provide skilled home nursing',
+      },
+      {
+        title: 'ICU care at home',
+        summary: 'Discuss nursing support for a hospital-to-home transition.',
+        details: 'Home support after intensive care must follow the treating clinician’s assessment and care plan, with appropriately qualified staff and monitoring. It is not a substitute for hospital or emergency care.',
+        image: photo(6129152),
+        alt: 'Patient-care bed in a hospital room',
       },
     ],
   },
   {
-    title: 'Daily living & elderly care',
+    title: 'Daily living & family care',
     items: [
       {
         title: 'Elderly care',
         summary: 'Companionship and everyday assistance at home.',
         details: 'Care can be discussed around the person’s daily routine, independence and family preferences, with dignity and comfort at the centre.',
+        image: photo(7551660),
+        alt: 'Caregiver spending time with an older adult at home',
       },
       {
         title: 'GDA & patient attendant care',
         summary: 'Personal support and assistance with day-to-day needs.',
         details: 'Tell us what support is needed at home, such as help with daily routines or patient assistance, and we’ll discuss suitable coverage.',
+        image: photo(7551660),
+        alt: 'Caregiver spending time with an older adult at home',
       },
       {
         title: 'Dementia & Alzheimer’s care',
         summary: 'Patient, familiar support for people living with memory loss.',
         details: 'We’ll talk through routines, supervision needs and what helps the person feel comfortable so the family can explore a suitable care plan.',
+        image: photo(7551660),
+        alt: 'Caregiver spending time with an older adult at home',
       },
       {
         title: 'Disability support',
         summary: 'Practical assistance shaped around individual needs.',
         details: 'Share the person’s mobility, daily living and home support requirements. We can discuss available assistance and a practical schedule.',
+        image: photo(8543045),
+        alt: 'People using wheelchairs',
       },
       {
         title: 'Hourly & respite care',
         summary: 'Shorter visits or planned breaks for family caregivers.',
         details: 'Care hours and availability are arranged based on need and staff schedules. Contact us to discuss the times that may work for your family.',
+        image: photo(3768131),
+        alt: 'Family caregiver spending time with an older adult',
+      },
+      {
+        title: 'Newborn baby & mother care',
+        summary: 'Practical support for a mother and newborn at home.',
+        details: 'Discuss routine assistance after birth and the family’s support needs. Medical concerns and clinical care for mother or baby should be guided by their healthcare providers.',
+        image: photo(7282214),
+        alt: 'Mother holding a newborn baby',
       },
     ],
   },
@@ -74,26 +110,36 @@ const serviceGroups = [
         title: 'Post-surgery care',
         summary: 'Help with the transition from hospital recovery to home.',
         details: 'We can discuss nursing or patient assistance that follows the discharge instructions and supports the recovery routine at home.',
+        image: photo(6010874),
+        alt: 'Hospital bed in a patient-care room',
       },
       {
         title: 'Physiotherapy',
         summary: 'At-home movement and rehabilitation sessions to discuss.',
         details: 'Tell us about the clinician’s recommendations and the patient’s goals. We’ll help you check suitable physiotherapy availability.',
+        image: photo(20860582),
+        alt: 'Physiotherapist guiding a rehabilitation exercise',
       },
       {
         title: 'Stroke recovery support',
         summary: 'Home assistance for patients and families during recovery.',
         details: 'Support can be discussed around the person’s daily needs and professional care plan, helping family members coordinate assistance at home.',
+        image: photo(20860582),
+        alt: 'Physiotherapist guiding a rehabilitation exercise',
       },
       {
         title: 'Cancer care support',
         summary: 'Compassionate home assistance during ongoing treatment.',
         details: 'We’ll discuss the patient’s routine and the support requested by the family, then confirm what care may be available.',
+        image: photo(6129681),
+        alt: 'Healthcare professional ready to provide skilled home nursing',
       },
       {
         title: 'Palliative & hospice support',
         summary: 'Comfort-focused support for patients and their families.',
         details: 'Our team can discuss practical home support with the family and care providers. Availability depends on the support and schedule requested.',
+        image: photo(7551660),
+        alt: 'Caregiver spending time with an older adult at home',
       },
     ],
   },

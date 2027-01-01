@@ -1,4 +1,6 @@
 ---
+import ServiceListing from './ServiceListing.astro';
+
 const { groups, detailLabel = 'Ask about this service' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
@@ -16,19 +18,7 @@ const base = import.meta.env.BASE_URL;
         </header>
         <div class="listing-grid">
           {group.items.map((item) => (
-            <details class="expand-item">
-              <summary>
-                <span class="listing-copy">
-                  <b>{item.title}</b>
-                  <small>{item.summary}</small>
-                </span>
-                <span class="learn-more">Learn more <i aria-hidden="true"></i></span>
-              </summary>
-              <div class="listing-detail">
-                <p>{item.details}</p>
-                <a href={`${base}contact/`}>{detailLabel} <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
+            <ServiceListing {...item} href={`${base}contact/`} detailLabel={detailLabel} />
           ))}
         </div>
         <a class="listing-group-call" href="tel:+919417603664">Call now <span aria-hidden="true">→</span></a>
@@ -45,28 +35,7 @@ const base = import.meta.env.BASE_URL;
   .listing-heading>span{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--blue);font:500 1rem Newsreader,Georgia,serif}
   .listing-heading p{margin:0 0 3px;color:var(--blue);font-size:.69rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
   .listing-heading h2{margin:0;font:400 clamp(1.5rem,2.7vw,2rem)/1.15 Newsreader,Georgia,serif;color:var(--head)}
-  .listing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .expand-item{align-self:start;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
-  .expand-item[open]{border-color:#aabddd;box-shadow:0 8px 22px #071f4d0b}
-  .expand-item summary{display:flex;min-height:82px;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;cursor:pointer;list-style:none}
-  .expand-item summary::-webkit-details-marker{display:none}
-  .expand-item{interpolate-size:allow-keywords}
-  .expand-item::details-content{height:0;overflow:hidden;transition:height .32s ease,content-visibility .32s allow-discrete}
-  .expand-item[open]::details-content{height:auto}
-  .listing-copy b,.listing-copy small{display:block}
-  .listing-copy b{color:var(--head);font-size:.93rem;line-height:1.35}
-  .listing-copy small{margin-top:4px;color:#52627a;font-size:.76rem;line-height:1.4}
-  .expand-item .learn-more{display:inline-flex;flex:none;align-items:center;gap:7px;color:var(--red);font-size:.75rem;font-weight:700;white-space:nowrap}
-  .expand-item .learn-more i{position:relative;display:block;width:20px;height:20px;flex:none;border:1px solid #e4191c55;border-radius:50%;font-size:0;font-style:normal;transition:transform .24s ease}
-  .expand-item .learn-more i::before,.expand-item .learn-more i::after{position:absolute;top:50%;left:50%;display:block;width:8px;height:1.5px;background:currentColor;content:"";transform:translate(-50%,-50%)}
-  .expand-item .learn-more i::after{transform:translate(-50%,-50%) rotate(90deg)}
-  .expand-item[open] .learn-more i{transform:rotate(45deg)}
-  .listing-detail{padding:0 16px 15px}
-  .listing-detail p{margin:0 0 10px;color:#3f506a;font-size:.82rem;line-height:1.55}
-  .listing-detail a{color:var(--red);font-size:.8rem;font-weight:700;text-decoration:none}
-  .listing-detail a:hover{text-decoration:underline}
   .listing-group-call{display:flex;width:max-content;min-height:40px;align-items:center;gap:8px;margin:16px 0 0 auto;padding:9px 16px;border-radius:99px;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;text-decoration:none}
   .listing-group-call:hover{filter:brightness(1.08)}
-  @media(prefers-reduced-motion:reduce){.expand-item::details-content,.expand-item .learn-more i{transition:none}}
-  @media(max-width:700px){.listing-wrap{width:calc(100% - 36px)}.listing-grid{grid-template-columns:1fr}.listing-group+.listing-group{margin-top:30px;padding-top:26px}.expand-item summary{min-height:74px}}
+  @media(max-width:700px){.listing-wrap{width:calc(100% - 36px)}.listing-group+.listing-group{margin-top:30px;padding-top:26px}}
 </style>

@@ -6,94 +6,154 @@ import FaqList from '../components/FaqList.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
 import ReviewShowcase from '../components/ReviewShowcase.astro';
 
+const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500`;
+
 const equipmentGroups = [
   {
-    title: 'Beds & bedside support',
+    title: 'Beds & pressure-care support',
     items: [
       {
-        title: 'Hospital beds',
-        summary: 'Ask about bed options for recovery and care at home.',
-        details: 'Bed types and current availability can vary. Tell us about the room and the patient’s needs so we can discuss suitable options.',
+        title: 'Hospital & ICU beds',
+        summary: 'Manual, adjustable and electric bed options for home care.',
+        details: 'Options may include manual, Fowler, multi-function, electric, ICU or paediatric beds, depending on availability. Ask about mattress compatibility, dimensions, safety features and whether the bed can be delivered into the home.',
+        image: photo(6010874),
+        alt: 'Hospital bed in a clean patient-care room',
       },
       {
-        title: 'Adjustable bed options',
-        summary: 'Discuss bed features that may support daily care routines.',
-        details: 'We can confirm which adjustable options are currently available and discuss delivery, setup and rental terms where offered.',
+        title: 'Motorised recliner beds',
+        summary: 'Ask about electrically adjustable resting positions.',
+        details: 'Supported models may offer remote-controlled positioning. Confirm the mattress type, power needs, dimensions and weight limits before choosing.',
+        image: photo(12081340),
+        alt: 'Adjustable bed in a modern patient-care room',
       },
       {
-        title: 'Pressure-relief mattresses',
-        summary: 'Ask about mattress options for extended bed rest.',
-        details: 'Mattress requirements depend on individual clinical needs. Please discuss suitability with the patient’s healthcare provider and ask us about availability.',
+        title: 'Air & pressure-relief mattresses',
+        summary: 'Discuss mattress options for patients with limited mobility.',
+        details: 'Bubble, tubular and alternating-pressure surfaces may be available. A mattress does not replace skin checks, repositioning or a clinician-guided pressure-care plan.',
+        image: photo(6010874),
+        alt: 'Hospital bed with patient-care mattress',
       },
       {
-        title: 'Bedside tables',
-        summary: 'Convenient bedside surfaces for home-care essentials.',
-        details: 'Ask our team whether a bedside table is available alongside other equipment and what dimensions may suit the home.',
-      },
-      {
-        title: 'Bed rails & accessories',
-        summary: 'Ask about accessories compatible with available beds.',
-        details: 'Equipment should be selected and used with appropriate guidance. Contact us to confirm current options and compatibility.',
+        title: 'Home ICU equipment setup',
+        summary: 'Enquire about coordinating equipment for a care plan at home.',
+        details: 'A setup may include a bed, prescribed oxygen equipment, monitoring devices, suction or respiratory-support equipment based on clinical recommendations. Qualified supervision, trained operation and an emergency plan are essential; equipment alone is not a substitute for hospital care.',
+        image: photo(6129152),
+        alt: 'Hospital patient-care room',
       },
     ],
   },
   {
-    title: 'Mobility & daily assistance',
+    title: 'Respiratory & clinical equipment',
+    items: [
+      {
+        title: 'Oxygen concentrators',
+        summary: 'Ask about stationary or portable oxygen equipment.',
+        details: 'A qualified clinician must prescribe oxygen therapy and determine the appropriate equipment and settings. Models and availability vary.',
+        image: photo(6129679),
+        alt: 'Medical device used in patient care',
+      },
+      {
+        title: 'Medical oxygen cylinders',
+        summary: 'Enquire about oxygen cylinders and compatible accessories.',
+        details: 'Cylinder sizes, regulators and availability vary. Use and storage must follow supplier safety guidance and the treating clinician’s instructions.',
+        image: photo(33394245),
+        alt: 'Medical equipment for home healthcare',
+      },
+      {
+        title: 'BiPAP & CPAP machines',
+        summary: 'Ask about prescribed non-invasive breathing devices.',
+        details: 'Device type, mask and pressure settings must follow a qualified healthcare professional’s assessment and instructions.',
+        image: photo(6129679),
+        alt: 'Medical device used in patient care',
+      },
+      {
+        title: 'Medical ventilators',
+        summary: 'Enquire about specialised breathing-support equipment.',
+        details: 'Ventilators require a treating clinician’s direction, trained operation, appropriate monitoring and a clear emergency-care plan. Availability must be confirmed.',
+        image: photo(6129152),
+        alt: 'Patient-care equipment in a hospital room',
+      },
+      {
+        title: 'Medical suction machines',
+        summary: 'Ask about portable or electric suction equipment.',
+        details: 'Suction equipment should be used only when clinically indicated and with appropriate training, hygiene guidance and instructions from a healthcare professional.',
+        image: photo(6129679),
+        alt: 'Medical device used in patient care',
+      },
+      {
+        title: 'Patient monitors',
+        summary: 'Enquire about devices for observing selected vital signs.',
+        details: 'Features vary and may include pulse, oxygen saturation, blood pressure, breathing rate or ECG. Readings are not a diagnosis and should be interpreted by a qualified professional.',
+        image: photo(6291261),
+        alt: 'Hospital monitor displaying vital signs',
+      },
+      {
+        title: 'ECG machines',
+        summary: 'Ask about equipment for recording a heart tracing.',
+        details: 'Portable and multi-channel models may vary. ECG results must be interpreted by an appropriately qualified clinician.',
+        image: photo(9408869),
+        alt: 'Heart monitoring equipment used in clinical care',
+      },
+      {
+        title: 'Nebulizer machines',
+        summary: 'Enquire about equipment for prescribed inhaled treatments.',
+        details: 'Use only medicines and doses prescribed by a healthcare professional, and clean the device as directed by its manufacturer.',
+        image: photo(6129679),
+        alt: 'Medical device used in patient care',
+      },
+      {
+        title: 'Infusion & syringe pumps',
+        summary: 'Ask about equipment used for clinician-managed infusions.',
+        details: 'These devices require prescription, programming and operation by trained healthcare professionals. Availability and compatible accessories must be confirmed.',
+        image: photo(6129679),
+        alt: 'Healthcare worker operating an infusion pump',
+      },
+    ],
+  },
+  {
+    title: 'Mobility, monitoring & daily care',
     items: [
       {
         title: 'Wheelchairs',
-        summary: 'Ask about wheelchair options for home and everyday use.',
-        details: 'Availability and fit vary by model and individual needs. Tell us what the chair will be used for so we can discuss options.',
+        summary: 'Ask about mobility options for home and everyday use.',
+        details: 'Manual, folding, reclining, commode or powered models may vary. Fit and selection should account for the user, home layout and caregiver needs.',
+        image: photo(8543045),
+        alt: 'People using wheelchairs',
       },
       {
-        title: 'Walkers',
-        summary: 'Support for discussing mobility aids for home use.',
-        details: 'A healthcare professional can advise which mobility aid is appropriate. Contact us to ask what options may be available.',
+        title: 'Patient transfer & mobility aids',
+        summary: 'Enquire about transfer chairs, hoists and walking aids.',
+        details: 'Options may include patient lifts, transfer boards, walkers, rollators, sticks, crutches or stretchers. Safe selection and use require appropriate assessment and training.',
+        image: photo(8543045),
+        alt: 'People using wheelchairs',
       },
       {
-        title: 'Walking sticks',
-        summary: 'Ask about simple mobility support options.',
-        details: 'The right aid depends on the user’s needs and fit. Ask our team about current availability and check suitability with a clinician.',
+        title: 'Commode chairs & bathroom aids',
+        summary: 'Ask about equipment for toileting and bathing support.',
+        details: 'Bedside or mobile commodes, shower chairs and bathroom safety aids may be available. Confirm stability, fit, weight capacity and safe placement.',
+        image: photo(33394245),
+        alt: 'Medical equipment for home healthcare',
       },
-      {
-        title: 'Commode chairs',
-        summary: 'Discuss bedside toileting equipment for home care.',
-        details: 'Ask us about available models and sizing. Safe placement and use should be considered with the patient’s mobility and home setup.',
-      },
-      {
-        title: 'Transfer aids',
-        summary: 'Ask about equipment that may assist supported transfers.',
-        details: 'Transfer equipment requires appropriate assessment and training. We can discuss availability; consult a care professional about safe use.',
-      },
-    ],
-  },
-  {
-    title: 'Monitoring & respiratory equipment',
-    items: [
       {
         title: 'Blood pressure monitors',
-        summary: 'Ask about home monitoring devices and availability.',
-        details: 'Device options and availability can change. Follow the healthcare provider’s instructions for taking and recording readings.',
+        summary: 'Enquire about digital or manual blood pressure devices.',
+        details: 'Correct cuff size and measurement technique matter. Follow the device instructions and the healthcare provider’s advice when recording readings.',
+        image: photo(8670204),
+        alt: 'Digital blood pressure monitor',
       },
       {
         title: 'Pulse oximeters',
-        summary: 'Ask about fingertip oxygen-monitoring devices.',
-        details: 'A reading is not a diagnosis. Ask a healthcare provider how to interpret results and contact us to check equipment availability.',
+        summary: 'Ask about portable devices for spot oxygen readings.',
+        details: 'A reading is not a diagnosis and can be affected by several factors. Seek clinical advice about interpretation and concerning symptoms.',
+        image: photo(8670204),
+        alt: 'Home health monitoring device',
       },
       {
-        title: 'Glucometers',
-        summary: 'Ask about blood glucose monitoring devices.',
-        details: 'We can discuss whether a device is available. Patients should follow their clinician’s advice for testing and interpreting readings.',
-      },
-      {
-        title: 'Nebulizers',
-        summary: 'Ask about nebulizer equipment options for home use.',
-        details: 'Use respiratory equipment only as directed by a healthcare provider. Contact us to ask about current availability and instructions.',
-      },
-      {
-        title: 'Oxygen concentrators',
-        summary: 'Ask whether oxygen equipment is available for your needs.',
-        details: 'Oxygen therapy must be prescribed and guided by a qualified clinician. Ask us about availability after discussing the need with the care provider.',
+        title: 'Other medical equipment & accessories',
+        summary: 'Ask about additional items for patient care at home.',
+        details: 'Enquiries may include thermometers, glucometers, stethoscopes, examination lights, tables, trolleys, weighing scales, IV stands, oxygen masks, flow meters, humidifier bottles, respiratory tubing, suction accessories, positioning pillows, bed rails or bedside lockers. Confirm specifications and compatibility before ordering.',
+        image: photo(33394245),
+        alt: 'Medical equipment for home healthcare',
       },
     ],
   },
@@ -117,17 +177,16 @@ const faqs = [
 
 <SiteLayout
   title="Medical equipment"
-  description="Ask about hospital beds, wheelchairs and other medical equipment for care at home in Chandigarh."
+  description="Ask about hospital beds, respiratory devices, mobility aids and other medical equipment for care at home in Chandigarh."
 >
   <section class="page-hero">
     <div class="page-wrap">
       <p class="page-kicker">Support for care at home</p>
       <h1>Equipment for a more supported home.</h1>
-      <p>Explore equipment categories and contact us to confirm current availability, delivery and rental options.</p>
+      <p>Explore equipment categories and contact us to confirm availability, delivery, and rental or purchase options.</p>
       <a class="equipment-hero-cta" href="tel:+919417603664">Call about equipment <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <p class="equipment-note">Availability varies. Please ask a healthcare professional about equipment suitability for the patient.</p>
   <ExpandableGroups groups={equipmentGroups} detailLabel="Ask about availability" />
   <TrustSignals />
   <FaqList items={faqs} title="Equipment questions" />
@@ -138,6 +197,4 @@ const faqs = [
 <style is:global>
   .page-hero .equipment-hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:7px;padding:11px 16px;border-radius:99px;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none}
   .page-hero .equipment-hero-cta:hover{filter:brightness(1.08)}
-  .equipment-note{width:min(1160px,100% - 48px);margin:0 auto;padding:10px 14px;border-left:3px solid var(--blue);background:#fff;color:#52627a;font-size:.79rem}
-  @media(max-width:560px){.equipment-note{width:calc(100% - 36px)}}
 </style>
